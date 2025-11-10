@@ -7,20 +7,16 @@ export async function displayMovies(movies, onMovieClick) {
   movieList.innerHTML = movies
     .map(
       (movie) => `
-    <div class="movie-card" data-id="${movie.imdbID}">
-      <img 
-        src="${
-          movie.Poster !== "N/A"
-            ? movie.Poster
-            : "https://via.placeholder.com/300x450?text=No+Image"
-        }" 
-        alt="${movie.Title}"
-        onerror="this.src='https://via.placeholder.com/300x450?text=Image+Error'"
-      >
+            <div class="movie-card" data-id="${movie.imdbID}">
+      <img src="${
+        movie.Poster !== "N/A"
+          ? movie.Poster
+          : "https://via.placeholder.com/300"
+      }" alt="${movie.Title}">
       <h3>${movie.Title}</h3>
       <p>${movie.Year}</p>
     </div>
-  `
+    `
     )
     .join("");
 
@@ -42,11 +38,7 @@ export function showError(message) {
 
 export function showMovieDetails(movie) {
   movieDetails.innerHTML = `
-    <img 
-  src="${movie.Poster !== "N/A" ? movie.Poster : "https://via.placeholder.com/300x450?text=No+Image"}" 
-  alt="${movie.Title}"
-  onerror="this.src='https://via.placeholder.com/300x450?text=Image+Error'"
->
+     <img src="${movie.Poster}" alt="${movie.Title}">
     <h2>${movie.Title} (${movie.Year})</h2>
     <p><strong>Genre:</strong> ${movie.Genre}</p>
     <p><strong>Director:</strong> ${movie.Director}</p>
